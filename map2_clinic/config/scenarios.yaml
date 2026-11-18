@@ -1,0 +1,18 @@
+# Bản đồ 2 (Open-RMF Clinic, tầng L1) cho Bước A/B: cùng cấu trúc với step_a_screening/config/scenarios.yaml.
+# Đường dẫn tính từ thư mục step_a_screening/ (như mọi script Bước A). Tham số đóng băng (seed 2026, 200 cặp,
+# ứng viên, Pareto) dùng chung step_a_screening/config/frozen_params.yaml, không chỉnh theo bản đồ này.
+#   cd step_a_screening && ROS_DOMAIN_ID=44 ./run_step_a.sh \
+#       --scenarios ../map2_clinic/config/scenarios.yaml --results ../map2_clinic/results_stepA
+
+base_map: ../map2_clinic/maps/clinic.yaml
+
+configs:
+  H: {map: ../map2_clinic/maps/clinic.yaml, pairs: H}
+
+pair_groups:
+  H: {kind: free, sample_map: ../map2_clinic/maps/clinic.yaml}
+
+doors: []
+corridor_zones: []
+anchors: []
+narrow_sites: []

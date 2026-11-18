@@ -1,0 +1,27 @@
+# Cấu hình môi trường cho Bước A (và Bước B).
+# Phương án đã chốt: MỘT bản đồ AWS Hospital World, giữ nguyên nội thất gốc, không tự thêm vật cản.
+# Toạ độ theo khung `map` (mét). Điền sau khi có maps/hospital.yaml (xem maps/README.md).
+
+base_map: maps/hospital.yaml
+
+configs:
+  H: {map: maps/hospital.yaml, pairs: H}
+  # Quy tắc dự phòng (chỉ bật nếu chạy thử 50 cặp cho thấy các planner gần như giống nhau,
+  # xem pilot trong frozen_params.yaml). Khi bật, nhớ đổi sample_map của nhóm H sang bản đồ này:
+  # H_clutter: {map: maps/hospital_clutter.yaml, pairs: H, variant: clutter}
+
+pair_groups:
+  # kind: free  -> lấy điểm ở bất kỳ ô trống nào cách vật cản >= d_safe, trong cùng vùng liên thông.
+  # sample_map  -> bản đồ dùng để rút điểm; nếu có nhiều cấu hình, dùng bản đồ nhiều vật cản nhất
+  #                để mọi cặp đều hợp lệ trên mọi cấu hình.
+  H: {kind: free, sample_map: maps/hospital.yaml}
+
+# Đa giác cửa phòng (tuỳ chọn): dùng để phân nhóm cặp điểm "có đi qua cửa" khi phân tích.
+doors: []
+#  - name: cua_phong_101
+#    polygon: [[x1, y1], [x2, y2], [x3, y3], [x4, y4]]
+
+# Chỉ dùng cho quy tắc dự phòng (variant: clutter):
+corridor_zones: []   # vùng được phép đặt vật cản; để trống = toàn bộ vùng trống
+anchors: []          # các điểm phải luôn thông nhau sau khi thêm vật cản
+narrow_sites: []     # không dùng trong phương án đã chốt

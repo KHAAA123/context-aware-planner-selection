@@ -1,0 +1,111 @@
+# Tham số đóng băng cho Bước A (sàng lọc thuật toán).
+# Đường đi phụ thuộc trực tiếp vào các giá trị này: đổi bất kỳ giá trị nào => chạy lại toàn bộ Bước A.
+# Sau khi cả nhóm thống nhất: đặt frozen: true và gắn tag git.
+version: 1
+frozen: true                      # chốt 2026-10-20 trước khi chạy 200 cặp chính thức
+
+robot:
+  # Đo trên nguyên mẫu (báo cáo tốt nghiệp, Bảng 5.1: rộng 46 cm). base_link ở tâm trục hai bánh = tâm thân.
+  length_m: 0.46
+  width_m: 0.46
+  corner_radius_m: 0.10
+  base_link_at_center: true
+  rotate_in_place: true
+  inscribed_radius_m: 0.23        # 0.46 / 2
+  circumscribed_radius_m: 0.284   # (0.23 - 0.10) * sqrt(2) + 0.10
+  # Đa giác footprint cho Nav2, mỗi góc bo xấp xỉ bằng 3 điểm (0°, 45°, 90° của cung R = 0.10).
+  footprint: [[0.23, -0.13], [0.23, 0.13], [0.201, 0.201], [0.13, 0.23],
+              [-0.13, 0.23], [-0.201, 0.201], [-0.23, 0.13], [-0.23, -0.13],
+              [-0.201, -0.201], [-0.13, -0.23], [0.13, -0.23], [0.201, -0.201]]
+  # Chỉ dùng ở Bước B (lấy từ báo cáo tốt nghiệp, mục 3.3):
+  wheel_radius_m: 0.05
+  track_width_m: 0.38             # khoảng cách tâm hai bánh chủ động (đo trên nguyên mẫu)
+  max_vel_mps: 0.7
+  max_acc_mps2: 0.4
+  mass_unloaded_kg: 32
+  mass_loaded_kg: 47
+
+map:
+  resolution_m: 0.05
+  raw_yaml: maps/hospital_raw.yaml   # bản quét SLAM gốc (giữ nguyên, không sửa)
+  speck_max_cells: 20             # đốm chưa biết <= 20 ô (0.05 m²) không chạm vật cản -> trống; còn lại -> vật cản
+
+costmap:
+  inflation_radius_m: 0.55        # > bán kính ngoại tiếp 0.284
+  cost_scaling_factor: 3.0
+
+safety:
+  margin_m: 0.10                  # d_safe = inscribed_radius_m + margin_m = 0.33 m
+
+metrics:
+  resample_step_m: 0.05
+  turn_window_m: 0.25
+  turn_threshold_deg: 15
+
+pairs:
+  n_per_config: 200
+  min_dist_m: 5.0                 # chốt lại sau khi có bản đồ AWS Hospital World
+  max_dist_m: 30.0
+  narrow_offset_m: [1.0, 4.0]     # kịch bản B: khoảng cách điểm đi/đến tới khe hẹp, dọc hành lang
+  narrow_lateral_m: 0.5           # lệch ngang tối đa so với tâm khe
+  seed: 2026
+
+pilot:                            # chạy thử trước Bước A đầy đủ (quy tắc đặt ra TRƯỚC khi xem kết quả)
+  n_pairs: 50
+  seed: 7                         # khác pairs.seed: cặp chạy thử KHÔNG trùng 200 cặp chính thức
+  results_dir: results_pilot
+  same_tol_cells: 1               # hai đường coi là "giống nhau" nếu L và d_min lệch <= 1 ô
+  same_fraction: 0.8              # nếu >= 80% cặp cho đường giống nhau ở mọi planner -> bật H_clutter
+
+strata:                           # phân nhóm cặp điểm khi phân tích (theo đường của A*)
+  narrow_width_m: 1.2             # đoạn có bề rộng tự do < 1.2 m được coi là hẹp
+  narrow_len_m: null              # nhóm "hẹp" nếu narrow_len >= ngưỡng; null = trung vị
+                                  # (không dùng min_width: chạy thử 45/50 cặp đều qua chỗ < 1.2 m)
+  long_path_m: null               # null = dùng trung vị độ dài
+
+obstacles:                        # CHỈ dùng cho quy tắc dự phòng (variant: clutter)
+  cart_m: [0.5, 0.8]              # xe đẩy thuốc (rộng x dài)
+  bed_m: [0.9, 2.0]               # giường bệnh
+  bed_ratio: 0.3                  # tỷ lệ vật cản là giường
+  levels: {H_clutter: 15}         # số vật cản thêm vào, theo tên cấu hình
+  min_passage_m: 0.60             # luôn chừa lối rộng >= 0.60 m (thân 0.46 + biên)
+  max_component_drop: 0.03        # chỉ dùng khi không khai báo anchors
+  seed: 7
+
+narrow:                           # không dùng trong phương án đã chốt; giữ lại cho mở rộng
+  gap_range_m: [0.70, 0.85]       # >= 2 * d_safe để lớp lọc an toàn không loại mọi đường
+  seed: 11
+
+timing:
+  warmup_calls: 5
+  repeats: 3
+  timeout_s: 10
+  map_settle_s: 3.0
+  jetson_threshold_ms: 500
+  jetson_margin: 0.7              # coi là đạt khi t_laptop * k < 0.7 * 500 ms
+  jetson_factor_k: null           # điền sau khi chạy calibrate_jetson.py --mode factor
+
+# Ứng viên phủ 6 họ thuật toán (mở rộng sau chạy thử lần 1, chốt TRƯỚC khi chạy 200 cặp):
+#   lưới A*: AStar, Smac2D | any-angle: ThetaStar | lưới có phạt gần vật cản: ThetaStarSafe
+#   động học: Hybrid (Dubins), Lattice | trường lan truyền: FM2 | topo/khoảng hở: Voronoi
+# Từ bản đồ v2 (2026-10-21): Voronoi và FM2 là plugin C++ của Nav2 (nav2_ws/src/hospital_planners), đã kiểm tra
+# khớp bản Python trên 200 cặp của bản đồ v1 (results_cppcheck/); bản Python đổi tên VoronoiPy, FM2Py (tham chiếu).
+planners:
+  nav2: [AStar, ThetaStar, ThetaStarSafe, Smac2D, Hybrid, Lattice, Voronoi, FM2]   # tên plugin trong config/nav2_step_a.yaml
+  reference: [Dijkstra]                       # Nav2, chỉ tham chiếu, không xét Pareto
+  offline: []                                 # ứng viên Python (không còn)
+  offline_reference: [Geodesic]               # fm2_planner.py --planners Geodesic: cận dưới của L
+
+fm2:
+  saturation_m: 1.0               # khoảng hở mà tại đó tốc độ đạt tối đa (tâm hành lang rộng 2 m)
+  min_speed: 0.01                 # tốc độ ở biên C-space (tránh chia cho 0)
+  step_cells: 0.5                 # bước đi xuống gradient khi trích đường
+
+pareto:
+  clearance: d_mean               # chốt sau chạy thử lần 1: d_min bị cửa hẹp quyết định (lệch <= 1 ô ở 83-93% cặp)
+  eps:                            # "bằng nhau" nếu lệch không quá eps (so sánh trung vị)
+    L: 0.05                       # 1 ô
+    d_mean: 0.05
+    d_min: 0.05
+    n_turn: 0
+    found_rate: 0.0

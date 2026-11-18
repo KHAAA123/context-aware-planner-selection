@@ -1,0 +1,10 @@
+resolution: 0.05
+origin:
+- 2.0
+- -47.0
+- 0.0
+image: clinic_loc.pgm
+mode: trinary
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

@@ -1,0 +1,1 @@
+ground_plane aws_robomaker_hospital_floor_01_floor_1 agent1_collider agent2_collider agent3_collider agent4_collider agent5_collider agent6_collider agent7_collider agent8_collider agent9_collider agent10_collider agent11_collider

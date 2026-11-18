@@ -1,0 +1,8 @@
+<library path="hospital_planners">
+  <class name="hospital_planners/VoronoiPlanner" type="hospital_planners::VoronoiPlanner" base_class_type="nav2_core::GlobalPlanner">
+    <description>Đường trên xương Voronoi tổng quát của C-space (xa vật cản nhất).</description>
+  </class>
+  <class name="hospital_planners/FM2Planner" type="hospital_planners::FM2Planner" base_class_type="nav2_core::GlobalPlanner">
+    <description>Fast Marching Square: đường mượt, cân bằng độ dài và khoảng hở.</description>
+  </class>
+</library>

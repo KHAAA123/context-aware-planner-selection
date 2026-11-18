@@ -1,0 +1,17 @@
+# Bản đồ 3 (bệnh viện tự dựng, map3_hospital/) cho Bước A/B: cùng cấu trúc với step_a_screening/config/scenarios.yaml.
+# Đường dẫn tính từ step_a_screening/. Tham số đóng băng dùng chung step_a_screening/config/frozen_params.yaml.
+#   cd step_a_screening && ROS_DOMAIN_ID=48 ./run_step_a.sh \
+#       --scenarios ../map3_hospital/config/scenarios.yaml --results ../map3_hospital/results_stepA
+
+base_map: ../map3_hospital/maps/hospital3.yaml
+
+configs:
+  H: {map: ../map3_hospital/maps/hospital3.yaml, pairs: H}
+
+pair_groups:
+  H: {kind: free, sample_map: ../map3_hospital/maps/hospital3.yaml}
+
+doors: []
+corridor_zones: []
+anchors: []
+narrow_sites: []

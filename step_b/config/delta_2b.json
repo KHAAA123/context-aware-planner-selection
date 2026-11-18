@@ -1,0 +1,17 @@
+{
+ "1": {
+  "delta": "inf",
+  "certified": true,
+  "n": 300
+ },
+ "2": {
+  "delta": 0.04,
+  "certified": true,
+  "n": 300
+ },
+ "3": {
+  "delta": 0.04,
+  "certified": true,
+  "n": 300
+ }
+}

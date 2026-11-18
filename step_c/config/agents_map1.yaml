@@ -1,0 +1,401 @@
+hunav_loader:
+  ros__parameters:
+    map: hospital
+    publish_people: true
+    agents:
+    - agent1
+    - agent2
+    - agent3
+    - agent4
+    - agent5
+    - agent6
+    - agent7
+    - agent8
+    - agent9
+    - agent10
+    - agent11
+    agent1:
+      id: 1
+      skin: 0
+      group_id: -1
+      max_vel: 1.08
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.08
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: -7.675
+        y: -3.075
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: -7.675
+        y: -8.075
+        h: 1.25
+      g1:
+        x: -7.675
+        y: -3.075
+        h: 1.25
+    agent2:
+      id: 2
+      skin: 0
+      group_id: -1
+      max_vel: 1.1
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.1
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: 5.325
+        y: -11.075
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: 5.325
+        y: -27.075
+        h: 1.25
+      g1:
+        x: 5.325
+        y: -11.075
+        h: 1.25
+    agent3:
+      id: 3
+      skin: 1
+      group_id: -1
+      max_vel: 0.93
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 0.93
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: 2.325
+        y: 12.925
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: 3.325
+        y: 8.925
+        h: 1.25
+      g1:
+        x: 2.325
+        y: 12.925
+        h: 1.25
+    agent4:
+      id: 4
+      skin: 0
+      group_id: -1
+      max_vel: 1.01
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.01
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: 8.325
+        y: -21.075
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: 8.325
+        y: -16.075
+        h: 1.25
+      g1:
+        x: 8.325
+        y: -21.075
+        h: 1.25
+    agent5:
+      id: 5
+      skin: 4
+      group_id: -1
+      max_vel: 1.17
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.17
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: -3.675
+        y: 8.925
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: -3.675
+        y: 12.925
+        h: 1.25
+      g1:
+        x: -3.675
+        y: 8.925
+        h: 1.25
+    agent6:
+      id: 6
+      skin: 5
+      group_id: -1
+      max_vel: 1.11
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.11
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: 5.325
+        y: -23.075
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: 4.325
+        y: -3.075
+        h: 1.25
+      g1:
+        x: 5.325
+        y: -23.075
+        h: 1.25
+    agent7:
+      id: 7
+      skin: 5
+      group_id: -1
+      max_vel: 0.98
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 0.98
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: 5.325
+        y: -3.075
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: 3.325
+        y: 12.925
+        h: 1.25
+      g1:
+        x: 5.325
+        y: -3.075
+        h: 1.25
+    agent8:
+      id: 8
+      skin: 2
+      group_id: -1
+      max_vel: 0.91
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 0.91
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: -4.675
+        y: -13.075
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: -4.675
+        y: -20.075
+        h: 1.25
+      g1:
+        x: -4.675
+        y: -13.075
+        h: 1.25
+    agent9:
+      id: 9
+      skin: 0
+      group_id: -1
+      max_vel: 0.99
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 0.99
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: 5.325
+        y: 1.925
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: -0.675
+        y: 1.925
+        h: 1.25
+      g1:
+        x: 5.325
+        y: 1.925
+        h: 1.25
+    agent10:
+      id: 10
+      skin: 3
+      group_id: -1
+      max_vel: 1.17
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.17
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: -8.675
+        y: -22.075
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: -8.675
+        y: -16.075
+        h: 1.25
+      g1:
+        x: -8.675
+        y: -22.075
+        h: 1.25
+    agent11:
+      id: 11
+      skin: 7
+      group_id: -1
+      max_vel: 1.14
+      radius: 0.35
+      behavior:
+        type: 1
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.14
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      init_pose:
+        x: -9.675
+        y: -26.075
+        z: 1.25
+        h: 0.0
+      goal_radius: 0.3
+      cyclic_goals: true
+      goals:
+      - g0
+      - g1
+      g0:
+        x: -7.675
+        y: -30.075
+        h: 1.25
+      g1:
+        x: -9.675
+        y: -26.075
+        h: 1.25

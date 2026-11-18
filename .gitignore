@@ -1,0 +1,17 @@
+# build products
+nav2_ws/build/
+nav2_ws/install/
+nav2_ws/log/
+__pycache__/
+*.pyc
+# experiment outputs (released separately)
+**/results*/
+**/runs/
+*.log
+*.npz
+*.csv
+bao_cao_3_ban_do/
+# third-party assets fetched separately
+third_party/
+hunav_ws/
+map2_clinic/world/fuel_models/

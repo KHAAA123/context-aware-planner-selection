@@ -1,0 +1,4 @@
+L0 min 1.35 median 2.33 <1.5m: 9 m <1.3m: 0 m <1.1m: 0.0 m
+L1 min 1.35 median 1.88 <1.5m: 9 m <1.3m: 0 m <1.1m: 0.0 m
+L2 min 1.23 median 1.88 <1.5m: 15 m <1.3m: 6 m <1.1m: 0.0 m
+L3 min 1.00 median 1.87 <1.5m: 35 m <1.3m: 26 m <1.1m: 3.0 m

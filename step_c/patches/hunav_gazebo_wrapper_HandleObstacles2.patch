@@ -1,0 +1,125 @@
+diff --git a/src/HuNavPlugin.cpp b/src/HuNavPlugin.cpp
+index 78dbe29..d34bb11 100644
+--- a/src/HuNavPlugin.cpp
++++ b/src/HuNavPlugin.cpp
+@@ -133,6 +133,10 @@ public:
+ 
+   /// \brief List of models to ignore. Used for vector field
+   std::vector<std::string> ignoreModels;
++
++  /// \brief [hospital_delivery_robot, Bước C] hộp bao từng collision của vật tĩnh, tính một lần (HandleObstacles2)
++  std::vector<ignition::math::AxisAlignedBox> staticBoxes;
++  bool staticReady{false};
+ };
+ 
+ /////////////////////////////////////////////////
+@@ -641,63 +645,61 @@ ignition::math::Vector3d ClosestPointUsingCollisions(
+ 
+ void HuNavPluginPrivate::HandleObstacles2()
+ {
+-  for (size_t i = 0; i < pedestrians.size(); ++i)
++  // [hospital_delivery_robot, Bước C — sửa hiệu năng + hình học] Bản gốc gọi BoundingBox() của CẢ model cho từng
++  // collision của model, với mọi model ở mỗi lần cập nhật, và đẩy cùng một điểm nhiều lần; tường gộp trong một model có
++  // hộp bao chứa cả toà nhà nên bị bỏ qua. Ở đây: hộp bao TỪNG collision, khoảng cách trên mặt phẳng; vật tĩnh tính một
++  // lần (sau bước vật lý đầu tiên), vật động (robot) mỗi lần cập nhật.
++  auto ignored = [this](const gazebo::physics::ModelPtr & m) {
++    return std::find(ignoreModels.begin(), ignoreModels.end(), m->GetName()) != ignoreModels.end();
++  };
++  const bool build = !staticReady && world->Iterations() > 0;
++  if (build)
+   {
+-    gazebo::physics::ModelPtr agent = world->ModelByName(pedestrians[i].name);
+-
+-    double minDist = 5.0; //10000.0;
+-    pedestrians[i].closest_obs.clear();
+-
+     for (size_t j = 0; j < world->ModelCount(); ++j)
+     {
+-      gazebo::physics::ModelPtr modelObstacle = world->ModelByIndex(j);
+-
+-      // Avoid to compute the other actors as obstacles
+-      for (size_t k = 0; k < pedestrians.size(); ++k)
+-      {
+-        if ((int)modelObstacle->GetId() == pedestrians[k].id)
+-          break;
+-      }
+-
+-      // Avoid the agent itself and the indicated models
+-      if (agent->GetId() != modelObstacle->GetId() && std::find(this->ignoreModels.begin(), this->ignoreModels.end(),
+-                                                                modelObstacle->GetName()) == this->ignoreModels.end())
++      gazebo::physics::ModelPtr m = world->ModelByIndex(j);
++      if (!m->IsStatic() || ignored(m))
++        continue;
++      for (auto link : m->GetLinks())
++        for (auto collision : link->GetCollisions())
++          staticBoxes.push_back(collision->BoundingBox());
++    }
++    staticReady = true;
++  }
++  const double minDist = 5.0;
++  for (auto & ped : pedestrians)
++  {
++    gazebo::physics::ModelPtr agent = world->ModelByName(ped.name);
++    ped.closest_obs.clear();
++    if (!agent)
++      continue;
++    const ignition::math::Vector3d actorPos = agent->WorldPose().Pos();
++    auto add = [&](const ignition::math::AxisAlignedBox & box) {
++      const ignition::math::Vector3d c = GetClosestPointOnBoundingBox(actorPos, box);
++      const double dist = std::hypot(c.X() - actorPos.X(), c.Y() - actorPos.Y());
++      if (dist > 0 && dist < minDist)
+       {
+-
+-        // Iterate through all links in the model
+-        for (auto link : modelObstacle->GetLinks())
+-        {
+-          // Iterate through all collisions in the link
+-          for (auto collision : link->GetCollisions())
+-          {
+-            // Get the bounding box of the collision
+-            auto bbox = collision->BoundingBox();
+-
+-            ignition::math::Vector3d actorPos = agent->WorldPose().Pos();
+-            auto closestObs = GetClosestPointOnBoundingBox(actorPos, modelObstacle->BoundingBox()); 
+-            ignition::math::Vector3d offset = closestObs - actorPos;
+-            double dist = offset.Length();
+-            if (dist > 0 && dist < minDist)
+-            {
+-              geometry_msgs::msg::Point p;
+-              p.x = closestObs.X();
+-              p.y = closestObs.Y();
+-              p.z = 0.0;
+-              pedestrians[i].closest_obs.push_back(p);
+-            }
+-          }
+-        }
++        geometry_msgs::msg::Point p;
++        p.x = c.X();
++        p.y = c.Y();
++        p.z = 0.0;
++        ped.closest_obs.push_back(p);
+       }
++    };
++    for (const auto & box : staticBoxes)
++      add(box);
++    for (size_t j = 0; j < world->ModelCount(); ++j)
++    {
++      gazebo::physics::ModelPtr m = world->ModelByIndex(j);
++      if ((staticReady && m->IsStatic()) || m->GetId() == agent->GetId() || ignored(m))
++        continue;
++      for (auto link : m->GetLinks())
++        for (auto collision : link->GetCollisions())
++          add(collision->BoundingBox());
+     }
+   }
+ }
+ 
+-
+-
+-
+-
+-
+-
+ ignition::math::Vector3d HuNavPluginPrivate::GetClosestPointOnBoundingBox(const ignition::math::Vector3d& _point,
+   const ignition::math::AxisAlignedBox& _box)
+ {

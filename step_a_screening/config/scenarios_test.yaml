@@ -1,0 +1,140 @@
+# Sinh tự động bởi scripts/make_test_map.py - chỉ dùng để chạy thử.
+base_map: maps/test_hospital.yaml
+configs:
+  H:
+    map: maps/test_hospital.yaml
+    pairs: H
+  H_clutter:
+    map: maps/test_hospital_clutter.yaml
+    pairs: H
+    variant: clutter
+pair_groups:
+  H:
+    kind: free
+    sample_map: maps/test_hospital_clutter.yaml
+doors:
+- name: cua_tren_14
+  polygon:
+  - - 16
+    - 16.3
+  - - 17
+    - 16.3
+  - - 17
+    - 17.2
+  - - 16
+    - 17.2
+- name: cua_duoi_14
+  polygon:
+  - - 16
+    - 12.8
+  - - 17
+    - 12.8
+  - - 17
+    - 13.7
+  - - 16
+    - 13.7
+- name: cua_tren_22
+  polygon:
+  - - 24
+    - 16.3
+  - - 25
+    - 16.3
+  - - 25
+    - 17.2
+  - - 24
+    - 17.2
+- name: cua_duoi_22
+  polygon:
+  - - 24
+    - 12.8
+  - - 25
+    - 12.8
+  - - 25
+    - 13.7
+  - - 24
+    - 13.7
+- name: cua_tren_30
+  polygon:
+  - - 32
+    - 16.3
+  - - 33
+    - 16.3
+  - - 33
+    - 17.2
+  - - 32
+    - 17.2
+- name: cua_duoi_30
+  polygon:
+  - - 32
+    - 12.8
+  - - 33
+    - 12.8
+  - - 33
+    - 13.7
+  - - 32
+    - 13.7
+- name: cua_tren_36
+  polygon:
+  - - 38
+    - 16.3
+  - - 39
+    - 16.3
+  - - 39
+    - 17.2
+  - - 38
+    - 17.2
+- name: cua_duoi_36
+  polygon:
+  - - 38
+    - 12.8
+  - - 39
+    - 12.8
+  - - 39
+    - 13.7
+  - - 38
+    - 13.7
+corridor_zones:
+- name: chinh
+  polygon:
+  - - 2
+    - 13.5
+  - - 58
+    - 13.5
+  - - 58
+    - 16.5
+  - - 2
+    - 16.5
+- name: doc_trai
+  polygon:
+  - - 10
+    - 2
+  - - 12.4
+    - 2
+  - - 12.4
+    - 28
+  - - 10
+    - 28
+- name: doc_phai
+  polygon:
+  - - 44
+    - 2
+  - - 46.4
+    - 2
+  - - 46.4
+    - 28
+  - - 44
+    - 28
+anchors:
+- - 3
+  - 15
+- - 57
+  - 15
+- - 11.2
+  - 3
+- - 11.2
+  - 27
+- - 45.2
+  - 3
+- - 45.2
+  - 27
+narrow_sites: []

@@ -1,0 +1,50 @@
+# Bộ chọn đường theo bối cảnh (hướng H1): AHP ở các tình huống neo + trộn fuzzy Takagi–Sugeno bậc 0 + TOPSIS.
+# Bối cảnh c = (u, f, rho), mỗi biến trong [0, 1]:
+#   u   mức khẩn của đơn giao (STAT = 1, ưu tiên = 0.5, thường = 0)
+#   f   độ dễ hỏng/đổ của hàng khi rung lắc (dịch truyền, mẫu máu = 1; ống mẫu đậy kín = 0.5; thuốc viên, vật tư = 0)
+#   rho mật độ người dọc đường (vắng = 0, đông = 1)
+# Độ kích hoạt: a0 = min(1-u, 1-f, 1-rho), a1 = u, a2 = f, a3 = rho; w(c) = sum(ak * w(Sk)) / sum(ak).
+
+criteria: [L, d_mean, n_turn]          # thứ tự tiêu chí trong ma trận so sánh cặp
+benefit: [false, true, false]          # L, n_turn càng nhỏ càng tốt; d_mean càng lớn càng tốt
+candidates: [ThetaStar, FM2, Voronoi]  # bộ ba từ Bước A
+d_safe_m: 0.33                         # lọc cứng: bỏ đường có d_min < d_safe
+normalization: minmax                  # chuẩn hoá TOPSIS: minmax (chính, nhất quán với swing weighting) | vector (độ nhạy)
+                                       # chốt trước khi đánh giá kết quả Bước B; xem GHI_NHO_BAI_BAO.md mục 6.0
+
+# Phán đoán so sánh cặp theo thang Saaty: "tiêu chí trước quan trọng hơn tiêu chí sau bao nhiêu lần"
+# (1 = như nhau, 3 = hơn vừa, 5 = hơn nhiều, 7 = hơn rất nhiều; giá trị < 1 nếu ngược lại).
+# BẢN HIỆN TẠI = phán đoán suy từ tài liệu (người trả lời "literature"), dùng tạm tới khi có khảo sát nhân viên y tế;
+# thêm người trả lời bằng cách thêm một mục vào respondents (gộp bằng trung bình nhân, AIJ).
+anchors:
+  S0_binh_thuong:
+    context: {u: 0.0, f: 0.0, rho: 0.0}
+    respondents:
+      literature: {L_vs_d_mean: 1, L_vs_n_turn: 1, d_mean_vs_n_turn: 1}
+    rationale: >-
+      Giao thường, hàng không nhạy, hành lang vắng: không có căn cứ ưu tiên tiêu chí nào, để ba tiêu chí như nhau.
+  S1_khan_cap:
+    context: {u: 1.0, f: 0.0, rho: 0.0}
+    respondents:
+      literature: {L_vs_d_mean: 5, L_vs_n_turn: 7, d_mean_vs_n_turn: 2}
+    rationale: >-
+      Thuốc STAT thường có mục tiêu 30 phút từ lúc kê đơn tới lúc dùng; chỉ khoảng 20-49% đơn đạt (PMC6132455;
+      KFSH Jeddah: 95% đơn IV STAT trong 30 phút). Thời gian đi là tiêu chí chính; an toàn tối thiểu đã do lớp lọc
+      d_min bảo đảm nên khoảng hở chỉ hơn số lần rẽ một chút.
+  S2_hang_de_do:
+    context: {u: 0.0, f: 1.0, rho: 0.0}
+    respondents:
+      literature: {L_vs_d_mean: 0.5, L_vs_n_turn: 0.2, d_mean_vs_n_turn: 0.333333}
+    rationale: >-
+      Tan máu ở mẫu máu gắn với hồ sơ gia tốc và số lần gia tốc lớn khi vận chuyển, không chỉ gia tốc đỉnh
+      (Streichert et al., Clin Chem 2011; PMC3955541: ~198 lần > 3 g làm LDH tăng > 20%). Ít rẽ/ít đổi tốc là chính;
+      khoảng hở thứ hai (tránh phanh gấp gần vật cản); độ dài ít quan trọng nhất.
+  S3_dong_nguoi:
+    context: {u: 0.0, f: 0.0, rho: 1.0}
+    respondents:
+      literature: {L_vs_d_mean: 0.2, L_vs_n_turn: 0.5, d_mean_vs_n_turn: 3}
+    rationale: >-
+      Người thấy thoải mái hơn khi robot đi ngang cách xa hơn, tăng tới khoảng 0,8 m rồi bão hoà; robot đi vào vùng
+      thân mật làm khó chịu (Pacchierotti et al., RO-MAN 2006; nghiên cứu hành lang 2018). Với robot vận chuyển trong
+      bệnh viện, quỹ đạo và khoảng cách tới người ảnh hưởng rõ tới cảm nhận (ICRA 2024). Khoảng hở là chính; ít rẽ
+      (dễ đoán hướng) thứ hai.
